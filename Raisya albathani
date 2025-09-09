@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biodata Saya</title>
+  <style>
+    .biodata {
+      border: 1px solid #333;
+      padding: 10px;
+      margin-top: 20px;
+      width: 300px;
+      background:#FDC8CE;
+    }
+    .biodata h3 {
+      text-align: center;
+      margin-bottom: 10px;
+    
+    }
+    .biodata p {
+      margin: 5px 0;
+  
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-transform: uppercase; text-align:center;">
+    Biodata saya
+  </h1>
+
+  <!-- Form -->
+  <form id="biodataForm">
+    Nama: <input type="text" name="nama" placeholder="Nama" required><br>
+    Umur: <input type="number" name="umur" placeholder="Umur" required><br>
+    Hobi: <input type="text" name="hobi" placeholder="Hobi"><br>
+    Warna favorit: <input type="text" name="warna" placeholder="Warna favorit"><br>
+    Email: <input type="email" name="email" placeholder="Email"><br>
+    Telepon: <input type="tel" name="telepon" placeholder="Telepon"><br>
+    Tanggal: <input type="date" name="tanggal"><br>
+    Waktu: <input type="time" name="waktu"><br>
+    Pesan:<br>
+    <textarea name="pesan" placeholder="Pesan"></textarea><br>
+    
+    <input type="checkbox" name="setuju"> Setuju<br>
+
+    Pilih kelas:
+    <select name="kelas">
+      <option value="">Pilih Kelas</option>
+      <option value="XI-RPL 1">XI-RPL 1</option>
+      <option value="XI-RPL 2">XI-RPL 2</option>
+      <option value="XI-KPR">XI-KPR</option>
+      <option value="XI-TSM 1">XI-TSM 1</option>
+      <option value="XI-TSM 2">XI-TSM 2</option>
+    </select><br><br>
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <div id="hasil"></div>
+
+  <script>
+    document.getElementById("biodataForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // Biar gak reload
+
+      // ambil semua data
+      let nama = this.nama.value;
+      let umur = this.umur.value;
+      let hobi = this.hobi.value;
+      let warna = this.warna.value;
+      let email = this.email.value;
+      let telepon = this.telepon.value;
+      let tanggal = this.tanggal.value;
+      let waktu = this.waktu.value;
+      let pesan = this.pesan.value;
+      let kelas = this.kelas.value;
+
+      // tampilkan di bawah
+      let hasilDiv = document.getElementById("hasil");
+      hasilDiv.innerHTML = `
+        <div class="biodata">
+          <h3>Data Biodata</h3>
+          <p><b>Nama:</b> ${nama}</p>
+          <p><b>Umur:</b> ${umur}</p>
+          <p><b>Hobi:</b> ${hobi}</p>
+          <p><b>Warna Favorit:</b> ${warna}</p>
+          <p><b>Email:</b> ${email}</p>
+          <p><b>Telepon:</b> ${telepon}</p>
+          <p><b>Tanggal:</b> ${tanggal}</p>
+          <p><b>Waktu:</b> ${waktu}</p>
+          <p><b>Pesan:</b> ${pesan}</p>
+          <p><b>Kelas:</b> ${kelas}</p>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
